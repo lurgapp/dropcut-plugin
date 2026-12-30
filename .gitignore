@@ -1,0 +1,42 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Media caches, models & generated exports
+.dropcut-cache/
+.render-tmp/
+exports/
+models/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+!assets/sfx/*.json
+
+# User project files
+*.lurgcut.json
+!examples/*.lurgcut.json

@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "description": "Метаданные базовой библиотеки SFX для Dropcut Studio (файлы подключаются локально или генерируются в media-worker).",
+  "items": [
+    {
+      "id": "sfx_whoosh_short",
+      "category": "whoosh",
+      "name": "Whoosh Short",
+      "durationMs": 320,
+      "defaultGainDb": -4,
+      "tags": ["transition", "whip", "fast"],
+      "recommendedStyles": ["dynamic", "travel", "creator"],
+      "relativePath": "whoosh/whoosh_short.wav"
+    },
+    {
+      "id": "sfx_whoosh_soft",
+      "category": "whoosh",
+      "name": "Whoosh Soft",
+      "durationMs": 550,
+      "defaultGainDb": -7,
+      "tags": ["transition", "smooth", "broll"],
+      "recommendedStyles": ["travel", "creator"],
+      "relativePath": "whoosh/whoosh_soft.wav"
+    },
+    {
+      "id": "sfx_riser_build",
+      "category": "riser",
+      "name": "Riser Build-Up",
+      "durationMs": 1400,
+      "defaultGainDb": -5,
+      "tags": ["buildup", "drop", "hook"],
+      "recommendedStyles": ["dynamic"],
+      "relativePath": "riser/riser_build.wav"
+    },
+    {
+      "id": "sfx_hit_punch",
+      "category": "hit",
+      "name": "Impact Hit Punch",
+      "durationMs": 600,
+      "defaultGainDb": -3,
+      "tags": ["drop", "section_change", "accent"],
+      "recommendedStyles": ["dynamic", "creator"],
+      "relativePath": "hit/hit_punch.wav"
+    },
+    {
+      "id": "sfx_pop_clean",
+      "category": "pop",
+      "name": "UI Pop Clean",
+      "durationMs": 140,
+      "defaultGainDb": -6,
+      "tags": ["caption", "card", "callout"],
+      "recommendedStyles": ["creator", "travel"],
+      "relativePath": "pop/pop_clean.wav"
+    },
+    {
+      "id": "sfx_click_subtle",
+      "category": "click",
+      "name": "Click Subtle",
+      "durationMs": 90,
+      "defaultGainDb": -8,
+      "tags": ["text", "stat", "highlight"],
+      "recommendedStyles": ["creator"],
+      "relativePath": "click/click_subtle.wav"
+    }
+  ]
+}

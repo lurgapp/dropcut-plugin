@@ -1,0 +1,40 @@
+{
+  "name": "dropcut-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dropcut Studio — AI-assisted non-destructive NLE editor, MCP plugin, and editing skill (lurg.pro)",
+  "license": "MIT",
+  "author": "lurgapp (https://github.com/lurgapp)",
+  "homepage": "https://lurg.pro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lurgapp/dropcut-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lurgapp/dropcut-plugin/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "mcp",
+    "video-editing",
+    "ffmpeg",
+    "nle",
+    "timeline",
+    "skill",
+    "dropcut"
+  ],
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "schema:export": "npm run schema:export --workspace=@dropcut/timeline-schema"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

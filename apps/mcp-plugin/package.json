@@ -1,0 +1,45 @@
+{
+  "name": "@dropcut/mcp-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP stdio server, CLI, and rough-cut builders for Dropcut Studio",
+  "license": "MIT",
+  "author": "lurgapp (https://github.com/lurgapp)",
+  "homepage": "https://github.com/lurgapp/dropcut-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lurgapp/dropcut-plugin.git",
+    "directory": "apps/mcp-plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/lurgapp/dropcut-plugin/issues"
+  },
+  "keywords": ["mcp", "ai-agents", "cli", "video-editing", "dropcut"],
+  "type": "module",
+  "bin": {
+    "dropcut": "./dist/src/cli.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "mcp": "node dist/src/cli.js mcp",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "@dropcut/timeline-schema": "0.1.0",
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

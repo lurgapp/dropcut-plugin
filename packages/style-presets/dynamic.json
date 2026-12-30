@@ -1,0 +1,62 @@
+{
+  "id": "dynamic",
+  "name": "Динамический (Dynamic)",
+  "version": "1.0.0",
+  "description": "Быстрый монтаж под бит для соцсетей: высокая энергия, match cuts, SFX и сильный хук.",
+  "primaryAxis": ["beat", "energy", "visual_flow", "retention"],
+  "rhythm": {
+    "targetShotDurationMs": { "min": 400, "ideal": 900, "max": 1500 },
+    "dropShotDurationMs": { "min": 250, "max": 400 },
+    "breatherShotDurationMs": { "min": 2000, "max": 3000 },
+    "breatherFrequencyEveryShots": 10
+  },
+  "hook": {
+    "maxDurationMs": 1500,
+    "requireHighEnergy": true,
+    "minEnergyScore": 0.7
+  },
+  "beatSync": {
+    "enabled": true,
+    "snapToleranceMs": 60,
+    "preferDownbeatsForMajorCuts": true,
+    "allowSpeedRampToBeat": true,
+    "musicCutoutBeforeDropMs": { "min": 150, "max": 400 }
+  },
+  "matchCut": {
+    "enabled": true,
+    "minScore": 0.65,
+    "weights": {
+      "shapeAndSize": 0.40,
+      "subjectCenter": 0.25,
+      "motionVector": 0.20,
+      "dominantColor": 0.15
+    },
+    "autoAlignTransform": {
+      "enabled": true,
+      "maxScaleAdjust": 1.18,
+      "maxTranslateNorm": 0.12
+    },
+    "defaultTransition": "match_cut_align"
+  },
+  "transitions": {
+    "default": "cut",
+    "allowed": ["cut", "zoom", "whip", "match_cut_align"],
+    "fastTransitionDurationMs": 180
+  },
+  "audio": {
+    "musicTrackId": "A4",
+    "sfxTrackId": "A3",
+    "ambientTrackId": "A2",
+    "sfxRules": {
+      "beforeBuildUp": "riser",
+      "onFastTransition": "whoosh",
+      "onSectionChange": "hit"
+    },
+    "musicBaseVolumeDb": -4,
+    "duckingTargetDb": -14
+  },
+  "composableWith": {
+    "travel": "Использовать короткие передышки 2–3 с с живым звуком A2 для контраста.",
+    "creator": "Если появляется речь, временно приглушать музыку и чистить паузы."
+  }
+}

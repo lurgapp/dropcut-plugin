@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lurgcut-schema"
+version = "0.1.0"
+description = "Pydantic v2 models mirroring @dropcut/timeline-schema (.lurgcut.json v1)"
+license = { text = "MIT" }
+authors = [{ name = "lurgapp" }]
+keywords = ["timeline", "pydantic", "video-editing", "dropcut"]
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7.0",
+]
+
+[project.urls]
+Homepage = "https://lurg.pro"
+Repository = "https://github.com/lurgapp/dropcut-plugin"
+Issues = "https://github.com/lurgapp/dropcut-plugin/issues"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lurgcut_schema*"]

@@ -1,0 +1,41 @@
+{
+  "name": "@dropcut/editor-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-based non-destructive NLE editor with AI Director and Diff overlay",
+  "license": "MIT",
+  "author": "lurgapp (https://github.com/lurgapp)",
+  "homepage": "https://github.com/lurgapp/dropcut-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lurgapp/dropcut-plugin.git",
+    "directory": "apps/editor-web"
+  },
+  "bugs": {
+    "url": "https://github.com/lurgapp/dropcut-plugin/issues"
+  },
+  "keywords": ["nle", "video-editor", "react", "timeline", "dropcut"],
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dropcut/timeline-schema": "0.1.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

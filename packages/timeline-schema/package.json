@@ -1,0 +1,42 @@
+{
+  "name": "@dropcut/timeline-schema",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Strict Zod, JSON Schema, and Op Engine for .lurgcut.json v1 timelines",
+  "license": "MIT",
+  "author": "lurgapp (https://github.com/lurgapp)",
+  "homepage": "https://github.com/lurgapp/dropcut-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lurgapp/dropcut-plugin.git",
+    "directory": "packages/timeline-schema"
+  },
+  "bugs": {
+    "url": "https://github.com/lurgapp/dropcut-plugin/issues"
+  },
+  "keywords": ["timeline", "zod", "json-schema", "video-editing", "dropcut"],
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./schema": "./schema/lurgcut.v1.schema.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "schema:export": "npm run build && node dist/src/export-json-schema.js",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "zod": "^3.24.2",
+    "zod-to-json-schema": "^3.24.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

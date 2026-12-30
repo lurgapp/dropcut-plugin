@@ -1,0 +1,81 @@
+{
+  "id": "creator",
+  "name": "Блогерский / Разговорный (Creator)",
+  "version": "1.0.0",
+  "description": "Разговорный монтаж с чисткой пауз, хуком, микро-зумами, B-roll и ducking музыки под голос.",
+  "primaryAxis": ["speech", "intonation", "personality", "clarity"],
+  "defaultIntensity": "balanced",
+  "intensities": {
+    "calm": {
+      "silenceCutThresholdMs": 450,
+      "keepDramaticPauseMinMs": 700,
+      "emphasisZoomScale": { "min": 1.04, "max": 1.08 },
+      "bRollDurationMs": { "min": 2500, "max": 4500 },
+      "bRollFrequencyPerMinute": 2,
+      "sfxDensity": "low"
+    },
+    "balanced": {
+      "silenceCutThresholdMs": 300,
+      "keepDramaticPauseMinMs": 600,
+      "emphasisZoomScale": { "min": 1.08, "max": 1.12 },
+      "bRollDurationMs": { "min": 2000, "max": 4000 },
+      "bRollFrequencyPerMinute": 4,
+      "sfxDensity": "medium"
+    },
+    "high_retention": {
+      "silenceCutThresholdMs": 200,
+      "keepDramaticPauseMinMs": 500,
+      "emphasisZoomScale": { "min": 1.10, "max": 1.15 },
+      "bRollDurationMs": { "min": 1500, "max": 3000 },
+      "bRollFrequencyPerMinute": 7,
+      "sfxDensity": "high"
+    }
+  },
+  "hook": {
+    "durationMs": { "min": 3000, "max": 10000 },
+    "strategy": ["strongest_thesis", "open_question", "micro_teaser"]
+  },
+  "speechCleanup": {
+    "enabled": true,
+    "cutBreaths": true,
+    "cutFillers": true,
+    "preserveDramaticPauses": true,
+    "paddingBeforeWordMs": 40,
+    "paddingAfterWordMs": 60
+  },
+  "bRoll": {
+    "trackId": "V2",
+    "triggerOn": ["concrete_object", "number_or_stat", "key_thesis"],
+    "allowedSources": ["video", "screenshot", "graphic", "callout"]
+  },
+  "typography": {
+    "trackId": "T1",
+    "vertical": {
+      "aspectRatios": ["9:16", "4:5"],
+      "wordsPerCaption": { "min": 1, "max": 3 },
+      "highlightKeywords": true,
+      "stylePreset": "bold_dynamic_captions",
+      "animation": "pop"
+    },
+    "horizontal": {
+      "aspectRatios": ["16:9"],
+      "stylePreset": "clean_lower_third",
+      "highlightKeywords": false,
+      "animation": "fade"
+    }
+  },
+  "audio": {
+    "dialogueTrackId": "A1",
+    "sfxTrackId": "A3",
+    "musicTrackId": "A4",
+    "duckingTargetDb": -22,
+    "duckingRangeDb": { "min": -25, "max": -20 },
+    "sfxOnCard": ["pop", "click"],
+    "allowMusicDropBeforePunchline": true,
+    "punchlineDropMs": { "min": 250, "max": 600 }
+  },
+  "composableWith": {
+    "dynamic": "Подключать на интро-хуке или демонстрационной B-roll вставке.",
+    "travel": "Переходить на travel-дыхание при показе локации без речи."
+  }
+}

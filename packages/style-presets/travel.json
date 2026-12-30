@@ -1,0 +1,56 @@
+{
+  "id": "travel",
+  "name": "Путешествие (Travel Story)",
+  "version": "1.0.0",
+  "description": "Сюжетный монтаж поездки по хронологии с живым звуком, J/L-cut и волнообразным ритмом.",
+  "primaryAxis": ["chronology", "story", "emotion", "location_sound"],
+  "chronology": {
+    "sortBy": "creationTimeOverride_or_creationTime",
+    "allowManualOrderOverride": true,
+    "chapterTemplates": [
+      "Сборы / Дорога",
+      "Приезд",
+      "День {N}",
+      "Кульминация",
+      "Возвращение"
+    ],
+    "autoCreateChapterMarkers": true
+  },
+  "rhythm": {
+    "breathingShotDurationMs": { "min": 3000, "ideal": 4500, "max": 6000 },
+    "dynamicMontageBlockDurationMs": { "min": 600, "max": 1500 },
+    "dynamicBlockTriggers": ["road", "transport", "food", "detail", "motion", "transition"]
+  },
+  "jlCuts": {
+    "enabled": true,
+    "jCutOverlapMs": { "min": 500, "default": 800, "max": 1500 },
+    "lCutOverlapMs": { "min": 500, "default": 800, "max": 1500 },
+    "preserveLocationAudioOnTrack": "A2"
+  },
+  "transitions": {
+    "default": "cut",
+    "allowed": ["cut", "crossfade", "whip", "match_cut_align"],
+    "crossfadeDurationMs": 450
+  },
+  "text": {
+    "trackId": "T1",
+    "stylePreset": "minimal_location_card",
+    "includeFields": ["location", "date_or_time", "mood_note"],
+    "maxWords": 7,
+    "avoidVisualClutter": true
+  },
+  "audio": {
+    "dialogueTrackId": "A1",
+    "ambientTrackId": "A2",
+    "sfxTrackId": "A3",
+    "musicTrackId": "A4",
+    "ambientBaseVolumeDb": -6,
+    "musicBaseVolumeDb": -10,
+    "duckingTargetDb": -20,
+    "sfxSubtleOnly": true
+  },
+  "composableWith": {
+    "dynamic": "Подключать для дороги, транспорта, еды и деталей (блоки 0.6–1.5 с).",
+    "creator": "Подключать, когда путешественник говорит прямо в камеру."
+  }
+}
