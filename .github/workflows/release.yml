@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Package & Publish Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install & build packages
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package skill & preset release archives
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          STAGE="release-bundle/dropcut-skill-${VERSION}"
+          mkdir -p "${STAGE}/schema" "${STAGE}/assets/sfx" release-out
+
+          cp packages/style-presets/SKILL.md "${STAGE}/"
+          cp packages/style-presets/dynamic.json "${STAGE}/"
+          cp packages/style-presets/travel.json "${STAGE}/"
+          cp packages/style-presets/creator.json "${STAGE}/"
+          cp packages/timeline-schema/schema/*.json "${STAGE}/schema/"
+          cp assets/sfx/catalog.json "${STAGE}/assets/sfx/"
+          cp LICENSE README.md README.ru.md CHANGELOG.md "${STAGE}/"
+
+          tar -czf "release-out/dropcut-skill-${VERSION}.tar.gz" -C release-bundle "dropcut-skill-${VERSION}"
+          (cd release-bundle && zip -rq "../release-out/dropcut-skill-${VERSION}.zip" "dropcut-skill-${VERSION}")
+          (cd release-out && sha256sum dropcut-skill-*.tar.gz dropcut-skill-*.zip > SHA256SUMS.txt)
+          ls -lh release-out
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: |
+            release-out/dropcut-skill-*.tar.gz
+            release-out/dropcut-skill-*.zip
+            release-out/SHA256SUMS.txt

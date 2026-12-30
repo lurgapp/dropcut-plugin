@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation & Quick Start
+    url: https://github.com/lurgapp/dropcut-plugin#readme
+    about: Setup instructions, MCP integration, and style presets overview.
+  - name: Security Vulnerability (Private Report)
+    url: https://github.com/lurgapp/dropcut-plugin/security/advisories/new
+    about: Please report security vulnerabilities privately rather than opening a public issue.

@@ -1,0 +1,38 @@
+name: Feature Request
+description: Propose a new feature or editing style preset for Dropcut Studio
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New editing style preset (style-presets/)
+        - Timeline Schema / Op Engine
+        - Editor Web UI/UX
+        - Media Worker / FFmpeg Render
+        - MCP Tool / CLI
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clearly describe the feature or editing style you would like to add.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem / Use Case
+      description: What workflow or editing scenario does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design / Details (optional)
+      placeholder: |
+        For a new style preset, include: primary axis, target shot duration, transitions, audio/SFX rules, and composability with dynamic/travel/creator.

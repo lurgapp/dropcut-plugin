@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug in Dropcut Studio, media-worker, mcp-plugin, or timeline-schema
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **dropcut-plugin**! Please do **not** report security issues here — use [Private Vulnerability Reporting](https://github.com/lurgapp/dropcut-plugin/security/advisories/new).
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - packages/timeline-schema
+        - packages/style-presets (SKILL.md / presets)
+        - apps/editor-web
+        - apps/media-worker
+        - apps/mcp-plugin
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run '...'
+        2. Execute '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment (OS, Node, Python, FFmpeg versions)
+      placeholder: "Ubuntu 24.04, Node 22.22, Python 3.12.3, FFmpeg 6.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or error output
+      render: shell
